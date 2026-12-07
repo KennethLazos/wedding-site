@@ -1151,7 +1151,7 @@ if(document.documentElement.classList.contains("parents-only")){
       <form id="rsvpForm" novalidate>
         <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" required autocomplete="name"></div>
         <div class="row2">
-          <div class="field"><label for="f-phone">Mobile (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX"></div>
+          <div class="field"><label for="f-phone">Mobile</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="09XX XXX XXXX"></div>
           <div class="field" id="guestCountField" hidden><label for="f-guests">Number of guests</label>
             <select id="f-guests" name="guests"></select></div>
         </div>
@@ -1741,6 +1741,7 @@ form.addEventListener("submit",async e=>{
   e.preventDefault();
   const data=new FormData(form);
   if(!data.get("name")?.trim()){setStatus("Enter your full name.","err");form.name.focus();return}
+  if(!data.get("phone")?.trim()){setStatus("Enter your mobile number.","err");form.phone.focus();return}
   const attending=selectedAttending();
   if(!attending){setStatus("Choose where you'll attend.","err");return}
   data.set("attending", attending);
